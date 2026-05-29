@@ -1,0 +1,95 @@
+<nav class="navbar" [class.navbar-scrolled]="isScrolled()">
+  <div class="container nav-container">
+    <!-- Brand Logo -->
+    <a routerLink="/" class="nav-brand" (click)="closeMobileMenu()">
+      <div class="logo-icon">▲</div>
+      <span class="logo-text">Apex<span class="text-gradient-purple">Flow</span></span>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <div class="nav-menu">
+      <a routerLink="/solutions" routerLinkActive="active" class="nav-link">Solutions</a>
+      <a routerLink="/features" routerLinkActive="active" class="nav-link">Features</a>
+      <a routerLink="/pricing" routerLinkActive="active" class="nav-link">Pricing</a>
+      <a routerLink="/developers" routerLinkActive="active" class="nav-link">Developers</a>
+      <a routerLink="/integrations" routerLinkActive="active" class="nav-link">Integrations</a>
+      @if (gqlService.currentUser()) {
+        <a routerLink="/dashboard" class="nav-link nav-link-highlight" (click)="closeMobileMenu()">
+          <span>Dashboard</span>
+          <span class="dot-live"></span>
+        </a>
+      }
+    </div>
+
+    <!-- Desktop Authentication Controls -->
+    <div class="nav-actions">
+      @if (gqlService.currentUser(); as user) {
+        <div class="user-profile-badge">
+          <div class="user-avatar">
+            {{ user.name.substring(0, 2).toUpperCase() }}
+          </div>
+          <div class="user-info">
+            <span class="user-name">{{ user.name }}</span>
+            <span class="user-tier">{{ user.saasTier }}</span>
+          </div>
+        </div>
+        <button (click)="logout()" class="btn-secondary btn-nav-small">Logout</button>
+      } @else {
+        <a routerLink="/login" class="nav-link">Sign In</a>
+        <a routerLink="/register" class="btn-primary btn-nav">Start Free Trial</a>
+      }
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button class="mobile-toggle" (click)="toggleMobileMenu()" aria-label="Toggle Menu" [class.active]="isMobileMenuOpen()">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-menu-overlay" [class.active]="isMobileMenuOpen()" (click)="closeMobileMenu()">
+  <div class="mobile-menu-content" (click)="$event.stopPropagation()">
+    <div class="mobile-menu-header">
+      <a routerLink="/" class="nav-brand" (click)="closeMobileMenu()">
+        <div class="logo-icon">▲</div>
+        <span class="logo-text">Apex<span class="text-gradient-purple">Flow</span></span>
+      </a>
+      <button class="close-btn" (click)="closeMobileMenu()">&times;</button>
+    </div>
+    
+    <div class="mobile-links">
+      <a routerLink="/solutions" class="mobile-link" (click)="closeMobileMenu()">Solutions</a>
+      <a routerLink="/features" class="mobile-link" (click)="closeMobileMenu()">Features</a>
+      <a routerLink="/pricing" class="mobile-link" (click)="closeMobileMenu()">Pricing</a>
+      <a routerLink="/developers" class="mobile-link" (click)="closeMobileMenu()">Developers</a>
+      <a routerLink="/integrations" class="mobile-link" (click)="closeMobileMenu()">Integrations</a>
+      <a routerLink="/about" class="mobile-link" (click)="closeMobileMenu()">About</a>
+      <a routerLink="/contact" class="mobile-link" (click)="closeMobileMenu()">Contact</a>
+      @if (gqlService.currentUser()) {
+        <a routerLink="/dashboard" class="mobile-link mobile-link-highlight" (click)="closeMobileMenu()">Dashboard</a>
+      }
+    </div>
+
+    <div class="mobile-actions">
+      @if (gqlService.currentUser(); as user) {
+        <div class="mobile-user-profile">
+          <div class="user-avatar large">
+            {{ user.name.substring(0, 2).toUpperCase() }}
+          </div>
+          <div>
+            <div class="mobile-user-name">{{ user.name }}</div>
+            <div class="mobile-user-email">{{ user.email }}</div>
+            <span class="badge-tier">{{ user.saasTier }}</span>
+          </div>
+        </div>
+        <button (click)="logout()" class="btn-danger w-full">Sign Out</button>
+      } @else {
+        <a routerLink="/login" class="btn-secondary w-full" (click)="closeMobileMenu()">Sign In</a>
+        <a routerLink="/register" class="btn-primary w-full" (click)="closeMobileMenu()">Start Free Trial</a>
+      }
+    </div>
+  </div>
+</div>

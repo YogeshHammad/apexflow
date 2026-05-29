@@ -1,0 +1,54 @@
+/* Import common auth styles */
+@import url('../login/login.css');
+
+.tier-welcome-badge {
+  background: hsla(250 89% 65% / 15%);
+  border: 1px solid hsla(var(--primary) / 0.35);
+  color: white;
+  padding: 1rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-align: left;
+}
+
+.tier-emoji {
+  font-size: 1.75rem;
+}
+
+.tier-welcome-text {
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.sub-welcome {
+  font-size: 0.75rem;
+  color: hsl(var(--text-muted));
+}
+
+.terms-checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0.5rem 0 1.25rem 0;
+  text-align: left;
+}
+
+.custom-checkbox {
+  margin-top: 0.2rem;
+  accent-color: hsl(var(--primary));
+  cursor: pointer;
+}
+
+.checkbox-label {
+  font-size: 0.8rem;
+  color: hsl(var(--text-muted));
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.checkbox-label:hover {
+  color: hsl(var(--text-main));
+}

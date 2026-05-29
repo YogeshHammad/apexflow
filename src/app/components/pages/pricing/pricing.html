@@ -1,0 +1,73 @@
+<app-nav-bar></app-nav-bar>
+
+<div class="page-wrapper animate-fade-in">
+  <section class="page-hero">
+    <div class="container">
+      <span class="page-badge text-gradient-purple">SUBSCRIPTION PLANS</span>
+      <h1 class="page-title">SaaS Pricing Models</h1>
+      <p class="page-subtitle">Flexible plans engineered for initial validation, growth startups, and large-scale enterprise storefronts.</p>
+    </div>
+  </section>
+
+  <!-- PRICING SECTION -->
+  <section class="container pricing-container">
+    <div class="pricing-grid">
+      <!-- Plan 1: Free -->
+      <div class="pricing-card glass-panel">
+        <div class="plan-header">
+          <span class="plan-tier">Demo Explorer</span>
+          <div class="plan-price">$0<span class="price-period">/mo</span></div>
+          <p class="plan-tag">Perfect for initial client evaluation</p>
+        </div>
+        <hr class="plan-divider">
+        <ul class="plan-features">
+          <li>✓ Simulated $1,000 Wallet Bonus</li>
+          <li>✓ 10 Simulated Transactions</li>
+          <li>✓ Read-Only GraphQL Query Access</li>
+          <li>✓ Basic SVG Chart Dashboard</li>
+          <li>✗ Dynamic Deposit/Withdraw overrides</li>
+        </ul>
+        <button (click)="selectPlan('Free')" class="btn-secondary plan-btn">Activate Explorer</button>
+      </div>
+
+      <!-- Plan 2: Pro (Recommended) -->
+      <div class="pricing-card glass-panel pricing-featured">
+        <div class="featured-badge">RECOMMENDED</div>
+        <div class="plan-header">
+          <span class="plan-tier text-gradient-purple">Pro Startup</span>
+          <div class="plan-price">$99<span class="price-period">/mo</span></div>
+          <p class="plan-tag">For growing e-commerce platforms</p>
+        </div>
+        <hr class="plan-divider">
+        <ul class="plan-features">
+          <li>✓ Real-Time Signals State Manager</li>
+          <li>✓ Uncapped Wallet Deposits & Withdrawals</li>
+          <li>✓ Full GraphQL Query & Mutation Console</li>
+          <li>✓ Live E-Commerce Simulation widgets</li>
+          <li>✓ Visual Metric Progress Gauges</li>
+        </ul>
+        <button (click)="selectPlan('Pro Startup')" class="btn-primary plan-btn glow-effect">Select Pro Plan</button>
+      </div>
+
+      <!-- Plan 3: Enterprise Elite -->
+      <div class="pricing-card glass-panel">
+        <div class="plan-header">
+          <span class="plan-tier text-gradient-green">Enterprise Elite</span>
+          <div class="plan-price">$499<span class="price-period">/mo</span></div>
+          <p class="plan-tag">Custom high-volume business infrastructure</p>
+        </div>
+        <hr class="plan-divider">
+        <ul class="plan-features">
+          <li>✓ Standard Pro Plan capabilities</li>
+          <li>✓ Dedicated API Key validation widget</li>
+          <li>✓ Full C# .NET file directory blueprint</li>
+          <li>✓ Unlimited Custom Transactions Logging</li>
+          <li>✓ Elite Theme accents & gauges</li>
+        </ul>
+        <button (click)="selectPlan('Enterprise Elite')" class="btn-secondary plan-btn">Acquire Enterprise</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<app-footer></app-footer>

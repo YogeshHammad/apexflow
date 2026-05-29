@@ -1,0 +1,234 @@
+<app-nav-bar></app-nav-bar>
+<div class="landing-container animate-fade-in">
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <div class="hero-bg-glow"></div>
+    <div class="container hero-content">
+      <div class="badge-new animate-slide-up">
+        <span class="badge-text">Announcing ApexFlow v2.0</span>
+        <span class="badge-tag">GCP Powered</span>
+      </div>
+      
+      <h1 class="hero-title animate-slide-up">
+        Next-Generation <span class="text-gradient">SaaS Ledgers</span> <br>
+        For Modern E-Commerce
+      </h1>
+      
+      <p class="hero-subtitle animate-slide-up">
+        High-fidelity transaction analytics, multi-currency wallet services, and instant reactive state management. Built for modern e-commerce businesses to scale efficiently.
+      </p>
+
+      <div class="hero-ctas animate-slide-up">
+        @if (gqlService.currentUser()) {
+          <a routerLink="/dashboard" class="btn-primary glow-effect">Go to Dashboard →</a>
+        } @else {
+          <a routerLink="/register" class="btn-primary glow-effect">Get Started Free</a>
+        }
+        <a href="#pricing" class="btn-secondary">View SaaS Plans</a>
+      </div>
+
+<!-- Floating App Mockup Preview -->
+       <div class="app-preview-container animate-float">
+         <div class="app-preview-header">
+           <div class="preview-dots">
+             <span class="preview-dot dot-red"></span>
+             <span class="preview-dot dot-yellow"></span>
+             <span class="preview-dot dot-green"></span>
+           </div>
+           <div class="preview-address-bar">dashboard.apexflow.io</div>
+         </div>
+         <div class="app-preview-body">
+           <div class="preview-grid">
+             <div class="preview-sidebar">
+               <div class="preview-item active">Overview</div>
+               <div class="preview-item">Wallet</div>
+               <div class="preview-item">Analytics</div>
+             </div>
+             <div class="preview-main">
+               <div class="dashboard-metrics">
+                 <div class="metric-card">
+                   <div class="metric-label">Total Balance</div>
+                   <div class="metric-value">$25,480.50</div>
+                 </div>
+                 <div class="metric-card">
+                   <div class="metric-label">Monthly Volume</div>
+                   <div class="metric-value">$124,800</div>
+                 </div>
+                 <div class="metric-card">
+                   <div class="metric-label">Active Users</div>
+                   <div class="metric-value">1,240</div>
+                 </div>
+               </div>
+               <div class="chart-preview">
+                 <div class="chart-bar" style="height: 60%"></div>
+                 <div class="chart-bar" style="height: 80%"></div>
+                 <div class="chart-bar" style="height: 40%"></div>
+                 <div class="chart-bar" style="height: 90%"></div>
+                 <div class="chart-bar" style="height: 70%"></div>
+               </div>
+             </div>
+           </div>
+         </div>
+       </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SLIDER SECTION -->
+  <section class="slider-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Core Capability Showcase</h2>
+        <p class="section-desc">Swipe or click through our core highlights built to satisfy rigorous financial and operational client demo requirements.</p>
+      </div>
+
+      <div class="carousel-container glass-panel">
+        <button class="carousel-nav prev" (click)="prevSlide()" aria-label="Previous Feature">&larr;</button>
+        
+        <div class="carousel-slides">
+          @for (slide of slides; track slide.title; let idx = $index) {
+            @if (activeSlide() === idx) {
+              <div class="carousel-slide animate-fade-in">
+                <div class="slide-content">
+                  <span class="slide-badge">{{ slide.badge }}</span>
+                  <h3 class="slide-title">{{ slide.title }}</h3>
+                  <h4 class="slide-subtitle">{{ slide.subtitle }}</h4>
+                  <p class="slide-desc">{{ slide.description }}</p>
+                  
+                  <div class="slide-metrics">
+                    <div class="slide-metric-card">
+                      <div class="metric-val text-gradient-purple">{{ slide.metric }}</div>
+                      <div class="metric-lbl">{{ slide.metricLabel }}</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="slide-visual">
+                  <div class="visual-orb animate-pulse-glow">
+                    <span class="visual-icon">{{ slide.imageIcon }}</span>
+                  </div>
+                </div>
+              </div>
+            }
+          }
+        </div>
+
+        <button class="carousel-nav next" (click)="nextSlide()" aria-label="Next Feature">&rarr;</button>
+
+        <!-- Slide Indicators -->
+        <div class="carousel-dots">
+          @for (slide of slides; track slide.title; let idx = $index) {
+            <span 
+              class="carousel-dot" 
+              [class.active]="activeSlide() === idx" 
+              (click)="setSlide(idx)">
+            </span>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE SPECIFICATION SECTION -->
+  <section class="architecture-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Powerful Features, Seamless Experience</h2>
+        <p class="section-desc">Built with robust technology to deliver reliable financial management for your business.</p>
+      </div>
+
+      <div class="arch-grid">
+        <div class="arch-card glass-panel">
+          <div class="arch-icon bg-angular">⚡</div>
+          <h3>Lightning Fast Performance</h3>
+          <p>Real-time updates and instant calculations ensure your dashboard is always current with zero lag.</p>
+        </div>
+
+        <div class="arch-card glass-panel">
+          <div class="arch-icon bg-dotnet">🔒</div>
+          <h3>Bank-Level Security</h3>
+          <p>Enterprise-grade encryption and compliance standards protect your financial data at all times.</p>
+        </div>
+
+        <div class="arch-card glass-panel">
+          <div class="arch-icon bg-graphql">🌐</div>
+          <h3>Universal Compatibility</h3>
+          <p>Works seamlessly with all major platforms, payment gateways, and accounting software.</p>
+        </div>
+
+        <div class="arch-card glass-panel">
+          <div class="arch-icon bg-gcp">📈</div>
+          <h3>Scalable Infrastructure</h3>
+          <p>Grows with your business from startup to enterprise without missing a beat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING SECTION -->
+  <section class="pricing-section" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">SaaS Subscription Models</h2>
+        <p class="section-desc">Scale your transactional capabilities with clear subscription pricing. Fully functional in frontend simulation.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Plan 1: Free -->
+        <div class="pricing-card glass-panel">
+          <div class="plan-header">
+            <span class="plan-tier">Demo Explorer</span>
+            <div class="plan-price">$0<span class="price-period">/mo</span></div>
+            <p class="plan-tag">Perfect for initial client evaluation</p>
+          </div>
+          <hr class="plan-divider">
+<ul class="plan-features">
+             <li>✓ Up to $1,000 wallet transactions</li>
+             <li>✓ 100 simulated transactions daily</li>
+             <li>✓ Basic dashboard analytics</li>
+             <li>✓ Email support</li>
+             <li>✗ Advanced features locked</li>
+           </ul>
+          <button (click)="selectPlan('Free')" class="btn-secondary plan-btn">Activate Explorer</button>
+        </div>
+
+        <!-- Plan 2: Pro (Recommended) -->
+        <div class="pricing-card glass-panel pricing-featured">
+          <div class="featured-badge">RECOMMENDED</div>
+          <div class="plan-header">
+            <span class="plan-tier text-gradient-purple">Pro Startup</span>
+            <div class="plan-price">$99<span class="price-period">/mo</span></div>
+            <p class="plan-tag">For growing e-commerce platforms</p>
+          </div>
+          <hr class="plan-divider">
+<ul class="plan-features">
+             <li>✓ Real-time balance updates</li>
+             <li>✓ Unlimited deposits & withdrawals</li>
+             <li>✓ Full API access</li>
+             <li>✓ Live e-commerce widgets</li>
+             <li>✓ Priority support</li>
+           </ul>
+          <button (click)="selectPlan('Pro Startup')" class="btn-primary plan-btn glow-effect">Select Pro Plan</button>
+        </div>
+
+        <!-- Plan 3: Enterprise -->
+        <div class="pricing-card glass-panel">
+          <div class="plan-header">
+            <span class="plan-tier text-gradient-green">Enterprise Elite</span>
+            <div class="plan-price">$499<span class="price-period">/mo</span></div>
+            <p class="plan-tag">Custom high-volume business infrastructure</p>
+          </div>
+          <hr class="plan-divider">
+<ul class="plan-features">
+             <li>✓ All Pro plan features</li>
+             <li>✓ Dedicated account manager</li>
+             <li>✓ Custom transaction logging</li>
+             <li>✓ Unlimited transaction volume</li>
+             <li>✓ White-glove support</li>
+           </ul>
+          <button (click)="selectPlan('Enterprise Elite')" class="btn-secondary plan-btn">Acquire Enterprise</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<app-footer></app-footer>

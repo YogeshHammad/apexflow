@@ -1,0 +1,97 @@
+.page-wrapper {
+  padding-top: 85px;
+  min-height: 100vh;
+}
+
+.page-hero {
+  padding: 6rem 0 4rem 0;
+  text-align: center;
+}
+
+.page-badge {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+.page-title {
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  margin-bottom: 1.5rem;
+}
+
+.page-subtitle {
+  font-size: 1.25rem;
+  color: hsl(var(--text-muted));
+  max-width: 720px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.features-grid-container {
+  padding-bottom: 6rem;
+}
+
+.features-detailed-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.feature-detailed-card {
+  padding: 3rem 2.25rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.f-icon {
+  font-size: 2.75rem;
+}
+
+.feature-detailed-card h3 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: white;
+}
+
+.feature-detailed-card p {
+  font-size: 0.95rem;
+  color: hsl(var(--text-muted));
+  line-height: 1.7;
+  flex-grow: 1;
+}
+
+.tech-pill-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.tech-pill {
+  font-size: 0.725rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.25rem 0.75rem;
+  border-radius: 30px;
+  color: white;
+}
+
+@media (max-width: 900px) {
+  .features-detailed-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .page-title {
+    font-size: 2.75rem;
+  }
+}

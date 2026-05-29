@@ -1,0 +1,64 @@
+<footer class="footer">
+  <div class="container footer-grid">
+    <!-- Brand Info -->
+    <div class="footer-brand-section">
+      <a routerLink="/" class="footer-logo">
+        <div class="logo-icon">▲</div>
+        <span class="logo-text">Apex<span class="text-gradient-purple">Flow</span></span>
+      </a>
+      <p class="footer-tagline">
+        Next-generation fintech ledger and SaaS subscription suite, engineered with enterprise C# .NET Core, typed GraphQL APIs, and high-performance Google Cloud Platform environments.
+      </p>
+      <div class="tech-stack-badges">
+        <span class="stack-badge border-dotnet">.NET Core 9</span>
+        <span class="stack-badge border-graphql">GraphQL API</span>
+        <span class="stack-badge border-angular">Angular 19</span>
+        <span class="stack-badge border-gcp">GCP Cloud</span>
+      </div>
+    </div>
+
+    <!-- Platform Links -->
+    <div class="footer-links-col">
+      <h4 class="footer-title">Platform</h4>
+      <ul class="footer-links">
+        <li><a routerLink="/solutions">Solutions</a></li>
+        <li><a routerLink="/features">Features</a></li>
+        <li><a routerLink="/pricing">Pricing</a></li>
+        <li><a routerLink="/integrations">Integrations</a></li>
+      </ul>
+    </div>
+
+    <!-- Resources Links -->
+    <div class="footer-links-col">
+      <h4 class="footer-title">Resources</h4>
+      <ul class="footer-links">
+        <li><a routerLink="/developers">Developer Hub</a></li>
+        <li><a routerLink="/about">About Us</a></li>
+        <li><a routerLink="/contact">Contact</a></li>
+        <li><a routerLink="/login">Sign In</a></li>
+      </ul>
+    </div>
+
+    <!-- Newsletter Capture -->
+    <div class="footer-newsletter">
+      <h4 class="footer-title">Stay Updated</h4>
+      <p class="newsletter-desc">Subscribe to get technical updates, GraphQL release patches, and dashboard metrics reports.</p>
+      <form class="newsletter-form" (submit)="onSubscribe($event)">
+        <input type="email" placeholder="Enter your business email" class="form-input newsletter-input" [(ngModel)]="newsletterEmail" name="newsletterEmail" />
+        <button type="submit" class="btn-primary btn-newsletter">Subscribe</button>
+      </form>
+      @if (subscribed) {
+        <div class="subscribe-success">✓ Thank you for subscribing!</div>
+      }
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p class="copyright-text">&copy; {{ currentYear }} ApexFlow SaaS Inc. All rights reserved.</p>
+    <div class="footer-legal">
+      <a routerLink="/about">About</a>
+      <a routerLink="/contact">Contact</a>
+      <a routerLink="/developers">API Docs</a>
+    </div>
+  </div>
+</footer>

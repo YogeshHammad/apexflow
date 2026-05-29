@@ -1,0 +1,79 @@
+<div class="auth-wrapper animate-fade-in">
+  <div class="auth-bg-glow"></div>
+  <div class="auth-card glass-panel">
+    <!-- Brand Logo -->
+    <a routerLink="/" class="auth-logo">
+      <div class="logo-icon">▲</div>
+      <span class="logo-text">Apex<span class="text-gradient-purple">Flow</span></span>
+    </a>
+
+    <h2 class="auth-title">Access Gateway</h2>
+    <p class="auth-subtitle">Sign in to query ledgers and trigger e-commerce mutations.</p>
+
+    <!-- Error Alert -->
+    @if (errorMessage()) {
+      <div class="auth-error-alert">
+        <span>⚠</span> {{ errorMessage() }}
+      </div>
+    }
+
+    <!-- Quick Start Pre-Fill Panel -->
+    <div class="demo-prefill-panel">
+      <div class="prefill-desc">
+        <span class="prefill-pill">DEMO PREVIEW</span>
+        <span class="prefill-text">Use our preloaded client account to view full metrics immediately.</span>
+      </div>
+      <button type="button" (click)="fillDemoCredentials()" class="btn-secondary btn-prefill">
+        Load Demo Admin Credentials
+      </button>
+    </div>
+
+    <!-- Login Form -->
+    <form (ngSubmit)="onSubmit()" class="auth-form">
+      <div class="form-group">
+        <label for="email" class="form-label">GraphQL Identity Email</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email"
+          [ngModel]="email()" 
+          (ngModelChange)="email.set($event)" 
+          class="form-input" 
+          placeholder="admin@apexflow.io" 
+          required 
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="form-group">
+        <div class="label-row">
+          <label for="password" class="form-label">Password</label>
+          <a href="javascript:void(0)" class="forgot-link">Forgot?</a>
+        </div>
+        <input 
+          type="password" 
+          id="password" 
+          name="password"
+          [ngModel]="password()" 
+          (ngModelChange)="password.set($event)" 
+          class="form-input" 
+          placeholder="••••••••••••" 
+          required 
+          autocomplete="current-password"
+        />
+      </div>
+
+      <button type="submit" [disabled]="isLoading()" class="btn-primary auth-submit-btn w-full glow-effect">
+        @if (isLoading()) {
+          <span class="spinner"></span> Resolving GraphQL Handshake...
+        } @else {
+          Access Account
+        }
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <p>New to ApexFlow? <a routerLink="/register" class="auth-link">Start a new SaaS Trial</a></p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,628 @@
+<!-- Dynamic Toast Notification -->
+@if (notificationMessage()) {
+  <div class="toast-notification animate-slide-up" [class.toast-danger]="notificationType() === 'danger'">
+    <span class="toast-icon">⚡</span>
+    <span class="toast-text">{{ notificationMessage() }}</span>
+  </div>
+}
+
+<div class="dashboard-wrapper animate-fade-in">
+  <div class="dashboard-container">
+    
+    <!-- DASHBOARD SIDEBAR -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-icon">▲</div>
+        <span class="logo-text">Apex<span class="text-gradient-purple">Flow</span></span>
+      </div>
+
+      <div class="sidebar-user">
+        <div class="user-avatar-small">
+          {{ gqlService.currentUser()?.name?.substring(0, 2)?.toUpperCase() }}
+        </div>
+        <div class="user-meta">
+          <span class="meta-name">{{ gqlService.currentUser()?.name }}</span>
+          <span class="meta-tier">{{ gqlService.currentUser()?.saasTier }}</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <button 
+          class="sidebar-item" 
+          [class.active]="activeTab() === 'overview'" 
+          (click)="activeTab.set('overview')">
+          <span class="item-icon">📊</span> Overview Console
+        </button>
+        <button 
+          class="sidebar-item" 
+          [class.active]="activeTab() === 'transactions'" 
+          (click)="activeTab.set('transactions')">
+          <span class="item-icon">💸</span> Transaction Ledger
+        </button>
+        <button 
+          class="sidebar-item" 
+          [class.active]="activeTab() === 'ecomm'" 
+          (click)="activeTab.set('ecomm')">
+          <span class="item-icon">🛒</span> Shop Simulations
+        </button>
+        <button 
+          class="sidebar-item" 
+          [class.active]="activeTab() === 'settings'" 
+          (click)="activeTab.set('settings')">
+          <span class="item-icon">⚙️</span> Sandbox Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="stub-note">.NET Core + GraphQL</div>
+        <a routerLink="/" class="back-link">← Return to Landing</a>
+      </div>
+    </aside>
+
+    <!-- DASHBOARD MAIN CONTENT CANVAS -->
+    <main class="dashboard-main-canvas">
+      
+      <!-- TOP NAVIGATION BAR -->
+      <header class="dashboard-header">
+        <div class="header-search-dummy">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Search sandbox API logs..." class="dummy-search-input" readonly />
+        </div>
+
+        <div class="header-actions">
+          <div class="status-indicator">
+            <span class="live-indicator-dot"></span>
+            <span class="status-lbl">GraphQL API Live (GCP-East)</span>
+          </div>
+          <div class="header-user-badge">
+            <span class="header-user-name">{{ gqlService.currentUser()?.name }}</span>
+            <span class="header-user-tier-pill">{{ gqlService.currentUser()?.saasTier }}</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- OVERVIEW CONSOLE TAB -->
+      @if (activeTab() === 'overview') {
+        <div class="tab-pane animate-fade-in">
+          
+          <!-- Quick stats grid -->
+          <div class="metrics-grid-row">
+            <div class="metric-glass-card glass-panel">
+              <span class="m-card-icon bg-purple">💰</span>
+              <div class="m-card-data">
+                <span class="m-card-title">Accumulated Sales Volume</span>
+                <span class="m-card-val text-gradient-purple">${{ totalSales() | number:'1.2-2' }}</span>
+                <span class="m-card-trend trend-up">↑ 12.8% since yesterday</span>
+              </div>
+            </div>
+
+            <div class="metric-glass-card glass-panel">
+              <span class="m-card-icon bg-coral">📉</span>
+              <div class="m-card-data">
+                <span class="m-card-title">Sandbox Expenditures</span>
+                <span class="m-card-val text-gradient-green">${{ totalExpenses() | number:'1.2-2' }}</span>
+                <span class="m-card-trend trend-down">↓ 4.5% billing charges</span>
+              </div>
+            </div>
+
+            <div class="metric-glass-card glass-panel">
+              <span class="m-card-icon bg-emerald">⏱</span>
+              <div class="m-card-data">
+                <span class="m-card-title">GraphQL Resolver Latency</span>
+                <span class="m-card-val text-gradient">12.4 ms</span>
+                <span class="m-card-trend trend-neutral">99.98% query success rate</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ledger Balance & SVGs Chart Row -->
+          <div class="overview-visuals-grid">
+            
+            <!-- Wallet Details Card -->
+            <div class="wallet-visual-card glass-panel">
+              <div class="wallet-card-header">
+                <h3>Simulated Wallet</h3>
+                <span class="wallet-currency-badge">USD Ledger</span>
+              </div>
+              <div class="wallet-balance-row">
+                <div class="balance-sub">Available Balance</div>
+                <div class="balance-big">${{ gqlService.balance() | number:'1.2-2' }}</div>
+              </div>
+              <div class="wallet-meta-keys">
+                <div class="meta-key-item">
+                  <span class="meta-key-lbl">Active Tier:</span>
+                  <span class="meta-key-val text-gradient-purple">{{ gqlService.currentUser()?.saasTier }}</span>
+                </div>
+                <div class="meta-key-item">
+                  <span class="meta-key-lbl">Secret API Key:</span>
+                  <span class="meta-key-val font-mono">{{ gqlService.currentUser()?.apiKey }}</span>
+                </div>
+              </div>
+              <div class="wallet-actions-row">
+                <button (click)="showDepositModal.set(true)" class="btn-primary flex-1">Deposit Funds</button>
+                <button (click)="showWithdrawModal.set(true)" class="btn-secondary flex-1">Request Withdrawal</button>
+              </div>
+            </div>
+
+            <!-- Dynamic SVG Chart Card -->
+            <div class="chart-visual-card glass-panel">
+              <div class="chart-card-header">
+                <div>
+                  <h3>Interactive Sales Performance</h3>
+                  <p class="chart-desc">Plots live balance fluctuations across the last 7 transaction events</p>
+                </div>
+                <span class="chart-indicator-live">Live Reactive</span>
+              </div>
+              
+              <div class="svg-chart-container">
+                <svg viewBox="0 0 500 150" class="svg-element" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="chartGlow" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="hsl(var(--primary))" stop-opacity="0.3"></stop>
+                      <stop offset="100%" stop-color="hsl(var(--primary))" stop-opacity="0.0"></stop>
+                    </linearGradient>
+                  </defs>
+                  
+                  <!-- Grid horizontal reference lines -->
+                  <line x1="0" y1="35" x2="500" y2="35" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3"></line>
+                  <line x1="0" y1="75" x2="500" y2="75" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3"></line>
+                  <line x1="0" y1="115" x2="500" y2="115" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3"></line>
+
+                  <!-- Filled area underneath -->
+                  <polygon 
+                    [attr.points]="'0,150 ' + chartPoints() + ' 500,150'" 
+                    fill="url(#chartGlow)">
+                  </polygon>
+
+                  <!-- Trend Line path -->
+                  <polyline 
+                    [attr.points]="chartPoints()" 
+                    fill="none" 
+                    stroke="hsl(var(--primary))" 
+                    stroke-width="3" 
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+                  </polyline>
+
+                  <!-- Hover nodes (visual markers on line end) -->
+                  <circle cx="500" cy="75" r="4" fill="hsl(var(--success))" stroke="white" stroke-width="1.5" class="pulsing-node"></circle>
+                </svg>
+              </div>
+              
+              <div class="chart-axis-labels">
+                <span>TXN-Prev</span>
+                <span>TXN-Event 2</span>
+                <span>TXN-Event 4</span>
+                <span>TXN-Event 6</span>
+                <span class="active-node">Live Peak</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- DOUBLE-SPLIT GRAPHQL API MONITOR CONSOLE -->
+          <div class="graphql-monitor-section glass-panel">
+            <div class="monitor-header">
+              <div class="monitor-title-block">
+                <span class="monitor-badge-gql">GQL</span>
+                <div>
+                  <h3>GraphQL Request/Response Sandbox</h3>
+                  <p class="monitor-desc">Captures queries and mutations dispatched by your frontend actions in real time.</p>
+                </div>
+              </div>
+              <span class="monitor-logs-count font-mono">{{ gqlService.graphqlLogs().length }} Operations Logged</span>
+            </div>
+
+            <div class="monitor-split-container">
+              <!-- Left Sidebar: Logs stream list -->
+              <div class="monitor-sidebar">
+                @for (log of gqlService.graphqlLogs(); track log.timestamp) {
+                  <button 
+                    class="monitor-log-item" 
+                    [class.active]="selectedLog() === log" 
+                    (click)="selectGraphQLConsoleLog(log)">
+                    <div class="log-item-header">
+                      <span class="log-method" [class.mutation-log]="log.type === 'MUTATION'">
+                        {{ log.type }}
+                      </span>
+                      <span class="log-time font-mono">{{ log.timestamp }}</span>
+                    </div>
+                    <div class="log-item-opname font-mono">{{ log.operationName }}</div>
+                  </button>
+                }
+              </div>
+
+              <!-- Right Sidebar: GraphQL syntax display -->
+              <div class="monitor-viewer">
+                @if (selectedLog(); as log) {
+                  <div class="viewer-layout">
+                    <!-- Column 1: Outgoing Query -->
+                    <div class="viewer-col">
+                      <div class="col-title font-mono">📡 GRAPHQL OPERATION</div>
+                      <pre class="console-code"><code>{{ log.query }}</code></pre>
+                      
+                      @if (log.variables) {
+                        <div class="col-title font-mono vars-margin">📦 VARIABLES</div>
+                        <pre class="console-code variables-block"><code>{{ log.variables }}</code></pre>
+                      }
+                    </div>
+
+                    <!-- Column 2: JSON Response -->
+                    <div class="viewer-col border-left">
+                      <div class="col-title font-mono">📥 RESOLVED JSON PAYLOAD</div>
+                      <pre class="console-code json-color"><code>{{ log.response }}</code></pre>
+                    </div>
+                  </div>
+                } @else {
+                  <div class="empty-viewer-msg">
+                    <span>⚡</span> Trigger wallet transactions above or purchase digital products in the Store tab to generate active GraphQL logs.
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- TRANSACTION LEDGER TAB -->
+      @if (activeTab() === 'transactions') {
+        <div class="tab-pane animate-fade-in">
+          <div class="ledger-header-panel glass-panel">
+            <div class="ledger-controls">
+              <!-- Search Bar -->
+              <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input 
+                  type="text" 
+                  [ngModel]="searchTerm()" 
+                  (ngModelChange)="searchTerm.set($event)"
+                  placeholder="Search merchant, transaction ID, category..." 
+                  class="form-input ledger-search"
+                />
+              </div>
+
+              <!-- Category filter pill boxes -->
+              <div class="filter-pills-row">
+                <button 
+                  class="filter-pill" 
+                  [class.active]="selectedCategoryFilter() === 'all'" 
+                  (click)="selectedCategoryFilter.set('all')">
+                  All Events
+                </button>
+                <button 
+                  class="filter-pill" 
+                  [class.active]="selectedCategoryFilter() === 'revenue'" 
+                  (click)="selectedCategoryFilter.set('revenue')">
+                  Sales & Deposits
+                </button>
+                <button 
+                  class="filter-pill" 
+                  [class.active]="selectedCategoryFilter() === 'bills'" 
+                  (click)="selectedCategoryFilter.set('bills')">
+                  Fees & Withdrawals
+                </button>
+                <button 
+                  class="filter-pill" 
+                  [class.active]="selectedCategoryFilter() === 'cloud'" 
+                  (click)="selectedCategoryFilter.set('cloud')">
+                  Cloud Billing
+                </button>
+              </div>
+            </div>
+
+            <!-- Record Trigger Button -->
+            <button (click)="showNewTxnModal.set(true)" class="btn-success btn-nav">
+              + Record Custom Transaction
+            </button>
+          </div>
+
+          <!-- Transaction Ledger Table -->
+          <div class="ledger-table-container glass-panel">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Transaction ID</th>
+                  <th>Merchant Name</th>
+                  <th>Category</th>
+                  <th>Timestamp</th>
+                  <th>Status</th>
+                  <th class="text-right">Net Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (txn of filteredTransactions(); track txn.id) {
+                  <tr class="ledger-row">
+                    <td class="font-mono text-muted">{{ txn.id }}</td>
+                    <td class="merchant-cell">
+                      <span class="merchant-bullet" [class.sale-bullet]="txn.amount > 0"></span>
+                      <strong>{{ txn.merchant }}</strong>
+                    </td>
+                    <td>
+                      <span class="category-tag">{{ txn.category }}</span>
+                    </td>
+                    <td class="font-mono text-muted">{{ txn.date | date:'medium' }}</td>
+                    <td>
+                      <span class="status-badge status-completed">{{ txn.status }}</span>
+                    </td>
+                    <td class="text-right font-mono" [class.text-green]="txn.amount > 0" [class.text-coral]="txn.amount < 0">
+                      {{ txn.amount > 0 ? '+' : '' }}${{ txn.amount | number:'1.2-2' }}
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="6" class="table-empty-row">
+                      No transaction records matched your active search queries or category filters.
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      }
+
+      <!-- SHOP SIMULATION TAB -->
+      @if (activeTab() === 'ecomm') {
+        <div class="tab-pane animate-fade-in">
+          <div class="section-header-dashboard">
+            <h2>E-Commerce Simulated Storefront</h2>
+            <p class="section-desc-dashboard">Simulate typical operational SaaS billing transactions. Charge your wallet ledger and check logs to review resolvers.</p>
+          </div>
+
+          <div class="ecomm-store-grid">
+            <!-- Product 1 -->
+            <div class="store-card glass-panel">
+              <span class="store-icon">🤖</span>
+              <h3>OpenAI API Tokens</h3>
+              <p>Simulate payment mutation to OpenAI resolver cluster. Charges API credentials.</p>
+              <div class="store-footer-row">
+                <span class="store-price">$120.00</span>
+                <button (click)="simulateEcommOrder('OpenAI API Tokens', 120, 'AI Services')" class="btn-primary btn-nav-small glow-effect">Purchase</button>
+              </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="store-card glass-panel">
+              <span class="store-icon">🛡</span>
+              <h3>GCP Cloud Armor Firewall</h3>
+              <p>Enable multi-region protection inside GCP virtual setups. Simulated yearly charge.</p>
+              <div class="store-footer-row">
+                <span class="store-price">$350.00</span>
+                <button (click)="simulateEcommOrder('GCP Cloud Armor Firewall', 350, 'Database & Cloud')" class="btn-primary btn-nav-small glow-effect">Purchase</button>
+              </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="store-card glass-panel">
+              <span class="store-icon">📈</span>
+              <h3>Shopify Premium Plugin</h3>
+              <p>Triggers a direct refund/merchant fee ledger change inside transaction registries.</p>
+              <div class="store-footer-row">
+                <span class="store-price">$45.00</span>
+                <button (click)="simulateEcommOrder('Shopify Premium Plugin', 45, 'E-commerce Revenue')" class="btn-primary btn-nav-small glow-effect">Purchase</button>
+              </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="store-card glass-panel">
+              <span class="store-icon">📦</span>
+              <h3>AWS S3 Bucket Auto-Sync</h3>
+              <p>Simulates continuous database backup ledger charges. Test custom error handles here!</p>
+              <div class="store-footer-row">
+                <span class="store-price">$15.00</span>
+                <button (click)="simulateEcommOrder('AWS S3 Bucket Auto-Sync', 15, 'Hosting & Infrastructure')" class="btn-primary btn-nav-small glow-effect">Purchase</button>
+              </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="store-card glass-panel product-expensive">
+              <div class="expensive-badge">TEST BALANCE THRESHOLDS</div>
+              <span class="store-icon">🚀</span>
+              <h3>Vercel Enterprise Tier</h3>
+              <p>High-end platform hosting license. Test buying this item with a low wallet balance to view error messages.</p>
+              <div class="store-footer-row">
+                <span class="store-price">$1,500.00</span>
+                <button (click)="simulateEcommOrder('Vercel Enterprise Tier', 1500, 'Hosting & Infrastructure')" class="btn-danger btn-nav-small">Purchase (High Cost)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- SANDBOX SETTINGS TAB -->
+      @if (activeTab() === 'settings') {
+        <div class="tab-pane animate-fade-in">
+          <div class="settings-grid">
+            <!-- Account Settings card -->
+            <div class="settings-card glass-panel">
+              <h3>Client Sandbox Identity</h3>
+              <p class="settings-card-desc">Simulated profile state mapping details.</p>
+              
+              <div class="settings-profile-form">
+                <div class="form-group">
+                  <label class="form-label">Client Name (Owner)</label>
+                  <input type="text" [value]="gqlService.currentUser()?.name" class="form-input text-muted" readonly />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Account Username/Email</label>
+                  <input type="text" [value]="gqlService.currentUser()?.email" class="form-input text-muted" readonly />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">GraphQL Subscription Tier</label>
+                  <input type="text" [value]="gqlService.currentUser()?.saasTier" class="form-input text-muted" readonly />
+                </div>
+              </div>
+            </div>
+
+            <!-- Developer credentials card -->
+            <div class="settings-card glass-panel">
+              <h3>Developer Authorization Keys</h3>
+              <p class="settings-card-desc">Simulate API handshake token rotation. Changes the GraphQL authorization payload.</p>
+              
+              <div class="settings-keys-panel">
+                <div class="key-box">
+                  <span class="key-box-title font-mono">Authorization HTTP Bearer Token</span>
+                  <div class="key-box-row">
+                    <input type="password" [value]="gqlService.currentUser()?.apiKey" class="form-input key-input font-mono" readonly />
+                    <button (click)="regenerateApiKey()" class="btn-secondary btn-nav-small">Regenerate Token</button>
+                  </div>
+                </div>
+
+                <div class="graphql-setup-instructions">
+                  <h4>How to authenticate .NET Core Restful endpoints:</h4>
+                  <pre class="setup-code"><code>// Add bearer token to GraphQL HttpClient request
+var token = "{{ gqlService.currentUser()?.apiKey }}";
+client.DefaultRequestHeaders.Authorization = 
+    new AuthenticationHeaderValue("Bearer", token);</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </main>
+  </div>
+</div>
+
+<!-- ========================================== -->
+<!-- MODAL OVERLAYS (GLASSMORPHIC BACKGROUNDS) -->
+<!-- ========================================== -->
+
+<!-- Modal 1: Deposit -->
+@if (showDepositModal()) {
+  <div class="modal-overlay animate-fade-in" (click)="showDepositModal.set(false)">
+    <div class="modal-card glass-panel animate-slide-up" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Deposit Funds to Sandbox Wallet</h3>
+        <button (click)="showDepositModal.set(false)" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Simulates a credit card payout mutation. Credited instantly to your reactive signal balance.</p>
+        <div class="form-group">
+          <label for="depAmt" class="form-label">Deposit Amount (USD)</label>
+          <input 
+            type="number" 
+            id="depAmt" 
+            [ngModel]="depositAmount()" 
+            (ngModelChange)="depositAmount.set($event)" 
+            class="form-input" 
+            placeholder="500" 
+            min="1"
+          />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button (click)="showDepositModal.set(false)" class="btn-secondary">Cancel</button>
+        <button (click)="executeDeposit()" class="btn-primary glow-effect">Execute Deposit Payout</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Modal 2: Withdrawal -->
+@if (showWithdrawModal()) {
+  <div class="modal-overlay animate-fade-in" (click)="showWithdrawModal.set(false)">
+    <div class="modal-card glass-panel animate-slide-up" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Request Express Payout Withdrawal</h3>
+        <button (click)="showWithdrawModal.set(false)" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Initiate withdrawal payouts. Deducted from your wallet, creating a ledger subscription log.</p>
+        <div class="form-group">
+          <label for="withAmt" class="form-label">Withdrawal Amount (USD)</label>
+          <input 
+            type="number" 
+            id="withAmt" 
+            [ngModel]="withdrawAmount()" 
+            (ngModelChange)="withdrawAmount.set($event)" 
+            class="form-input" 
+            placeholder="100" 
+            min="1"
+          />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button (click)="showWithdrawModal.set(false)" class="btn-secondary">Cancel</button>
+        <button (click)="executeWithdrawal()" class="btn-primary glow-effect">Execute Withdrawal Mutation</button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Modal 3: Custom Transaction Drawer -->
+@if (showNewTxnModal()) {
+  <div class="modal-overlay animate-fade-in" (click)="showNewTxnModal.set(false)">
+    <div class="modal-card glass-panel modal-wide animate-slide-up" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Record Custom E-Commerce Transaction</h3>
+        <button (click)="showNewTxnModal.set(false)" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">Manually trigger backend mutations. Enter details to append data to the SVG charts and request lists.</p>
+        
+        <div class="modal-form-grid">
+          <div class="form-group">
+            <label for="newMerchant" class="form-label">Merchant Name / Gateway</label>
+            <input 
+              type="text" 
+              id="newMerchant" 
+              [ngModel]="newTxnMerchant()" 
+              (ngModelChange)="newTxnMerchant.set($event)" 
+              class="form-input" 
+              placeholder="e.g. Stripe Gateway Payout" 
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="newAmount" class="form-label">Transaction Amount (USD)</label>
+            <input 
+              type="number" 
+              id="newAmount" 
+              [ngModel]="newTxnAmount()" 
+              (ngModelChange)="newTxnAmount.set($event)" 
+              class="form-input" 
+              placeholder="250" 
+              min="1" 
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="newCat" class="form-label">Operational Category</label>
+            <select 
+              id="newCat" 
+              [ngModel]="newTxnCategory()" 
+              (ngModelChange)="newTxnCategory.set($event)" 
+              class="form-input select-styled">
+              <option value="E-commerce Revenue">E-commerce Revenue</option>
+              <option value="Hosting & Infrastructure">Hosting & Infrastructure</option>
+              <option value="Wallet Top-up">Wallet Top-up</option>
+              <option value="AI Services">AI Services</option>
+              <option value="Database & Cloud">Database & Cloud</option>
+              <option value="Platform Subscription">Platform Subscription</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="newType" class="form-label">Transaction Ledger Type</label>
+            <select 
+              id="newType" 
+              [ngModel]="newTxnType()" 
+              (ngModelChange)="newTxnType.set($event)" 
+              class="form-input select-styled">
+              <option value="sale">E-Commerce Sale (Positive Net)</option>
+              <option value="deposit">Deposit Funding (Positive Net)</option>
+              <option value="withdrawal">Business Withdrawal (Negative Net)</option>
+              <option value="subscription">SaaS Subscription Fee (Negative Net)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button (click)="showNewTxnModal.set(false)" class="btn-secondary">Cancel</button>
+        <button (click)="executeCreateCustomTransaction()" class="btn-success btn-nav">Commit mutation resolver</button>
+      </div>
+    </div>
+  </div>
+}
